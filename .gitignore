@@ -1,0 +1,70 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Config files (keep examples)
+config.yaml
+config.yml
+!config.yaml.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Output/result files (may contain ticket data)
+*_results.json
+*_results_*.json
+.smart_agent_memory.json
+agent_memory.json
+
+# Keep sample files
+!sample_*.csv
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+

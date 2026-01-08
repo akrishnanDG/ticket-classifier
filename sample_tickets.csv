@@ -1,0 +1,27 @@
+ticket_id,summary,description
+PROJ-101,Login button not responding on mobile,Users report that the login button on mobile Safari does not respond to taps. The issue occurs on iOS 17 devices. Desktop works fine.
+PROJ-102,Add dark mode support,"Feature request: Please add a dark mode option to the application. Many users prefer dark themes, especially when working late at night."
+PROJ-103,Password reset email not arriving,Multiple users complain that password reset emails are not being delivered. Checked spam folders - no emails found there either.
+PROJ-104,Dashboard loading takes too long,"The main dashboard takes over 10 seconds to load. This seems to be related to the charts component loading too much data. Performance regression since v2.3."
+PROJ-105,Implement two-factor authentication,Security requirement: We need 2FA support for all admin accounts. Should support both SMS and authenticator apps.
+PROJ-106,Session timeout too aggressive,Users are being logged out after just 5 minutes of inactivity. This is frustrating when filling out long forms. Need to increase timeout.
+PROJ-107,Export to PDF not working,"When clicking 'Export to PDF', the button spins but nothing happens. Console shows a 500 error from the export API endpoint."
+PROJ-108,Add bulk user import feature,Admin needs ability to import users from CSV file. Should validate email formats and detect duplicates.
+PROJ-109,Search results not accurate,The search function returns irrelevant results. Searching for 'invoice' returns pages about 'voice recordings'. Need better matching.
+PROJ-110,OAuth integration with Google broken,Google SSO stopped working after their API update. Users get 'invalid_grant' error when trying to sign in with Google.
+PROJ-111,Mobile app crashes on startup,Android app crashes immediately after splash screen on Samsung devices running Android 14. Works on older versions.
+PROJ-112,Add keyboard shortcuts,Power users requesting keyboard shortcuts for common actions like save (Ctrl+S) and search (Ctrl+F).
+PROJ-113,Email notifications contain broken links,Links in notification emails point to old domain. Users clicking them get 404 errors.
+PROJ-114,API rate limiting too strict,"Our enterprise customers are hitting rate limits during normal operations. Current limit of 100 req/min is too low for integrations."
+PROJ-115,Data not syncing between devices,Changes made on mobile app don't appear on web until manual refresh. Real-time sync seems broken.
+PROJ-116,Add role-based access control,Need granular permissions system. Currently users are either admin or regular user - need more roles like 'editor' and 'viewer'.
+PROJ-117,Report generation failing for large datasets,"Monthly reports fail with timeout error when dataset exceeds 100k records. Need to optimize or add background processing."
+PROJ-118,Remember me checkbox not working,Users have to login every day even with 'Remember me' checked. Cookie seems to expire overnight.
+PROJ-119,Implement audit logging,Compliance requirement: Need to log all user actions for audit trail. Should include who/what/when/where.
+PROJ-120,Form validation messages unclear,Error messages like 'Invalid input' don't help users understand what's wrong. Need specific validation messages.
+PROJ-121,SSL certificate warning in Chrome,Users seeing 'Not Secure' warning in Chrome. Certificate seems valid but missing intermediate cert.
+PROJ-122,Add multi-language support,Need to internationalize the app. Starting with Spanish and French translations.
+PROJ-123,Webhook delivery unreliable,About 5% of webhooks fail to deliver. Retries not happening. Customers missing important events.
+PROJ-124,User profile photo not uploading,"Profile photo upload shows 'success' but image doesn't appear. Only affects HEIC format photos from iPhone."
+PROJ-125,Database connection pool exhausted,Application becomes unresponsive during peak hours. Logs show 'too many connections' error. Need to tune connection pool.
+

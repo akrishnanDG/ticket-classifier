@@ -1,0 +1,170 @@
+# Ticket Classification Agent - Configuration File
+# Copy this file to config.yaml and customize as needed
+
+# LLM Provider Settings
+provider:
+  # Default provider: ollama, openai, or claude
+  default: ollama
+  
+  # Ollama settings
+  ollama:
+    base_url: "http://localhost:11434"
+    default_model: "llama3.2"
+    timeout: 120  # seconds
+    # api_key: set via OLLAMA_API_KEY env var (for remote/hosted Ollama)
+  
+  # OpenAI settings
+  openai:
+    default_model: "gpt-4o-mini"
+    # api_key: set via OPENAI_API_KEY env var
+  
+  # Claude settings
+  claude:
+    default_model: "claude-sonnet-4-20250514"
+    # api_key: set via ANTHROPIC_API_KEY env var
+
+# Classification Settings
+classification:
+  # Default temperature for LLM calls (0.0 - 1.0)
+  temperature: 0.3
+  
+  # Batch size for processing tickets
+  batch_size: 50
+  
+  # Enable refinement pass by default
+  refine: true
+  
+  # Compute quality metrics by default
+  compute_metrics: true
+
+# Fast Mode Settings
+fast_mode:
+  # Number of parallel workers for essence extraction
+  workers: 4
+  
+  # Description truncation length (characters)
+  description_max_length: 300
+  
+  # Minimum component groups to use component-based clustering
+  min_component_groups: 3
+  max_component_groups: 20
+
+# Text Processing Settings
+text_processing:
+  # Maximum description length to send to LLM
+  max_description_length: 500
+  
+  # Remove code blocks from descriptions
+  remove_code_blocks: true
+  
+  # Remove URLs from descriptions
+  remove_urls: true
+
+# Quality Metrics Settings
+quality:
+  # Theme count targets (as ratio of total tickets)
+  min_themes_ratio: 0.1  # At least 10% of tickets as themes
+  max_themes_ratio: 0.4  # At most 40% of tickets as themes
+  
+  # Absolute limits
+  min_themes: 3
+  max_themes: 20
+  
+  # Quality level thresholds
+  excellent_threshold: 0.85
+  good_threshold: 0.70
+  fair_threshold: 0.50
+
+# Guided Mode Settings
+guided:
+  # Minimum confidence to assign ticket to existing category
+  confidence_threshold: 0.5
+  
+  # Allow creation of new categories for unmatched tickets
+  allow_new_categories: true
+  
+  # Threshold for creating new categories
+  new_category_threshold: 3  # Min tickets to form new category
+
+# Comparison Settings
+comparison:
+  # Threshold for considering a change "stable" (±%)
+  stable_threshold: 15
+  
+  # Threshold for flagging significant increase (%)
+  significant_increase: 50
+  
+  # Threshold for flagging significant decrease (%)
+  significant_decrease: 30
+
+# Retry Settings
+retry:
+  max_retries: 3
+  base_delay: 2.0  # seconds
+  max_delay: 30.0  # seconds
+  exponential_base: 2.0
+
+# Output Settings
+output:
+  # Default format: table, json, csv, markdown
+  default_format: table
+  
+  # Include confidence scores in output
+  include_confidence: true
+  
+  # Include quality metrics in output
+  include_metrics: true
+
+# Smart Agent Settings
+smart_agent:
+  # Cluster count bounds
+  min_clusters: 8
+  max_clusters: 15
+  
+  # Validation thresholds
+  large_cluster_pct: 0.20      # Split clusters larger than this (% of total)
+  similar_cluster_threshold: 0.80  # Merge clusters more similar than this
+  outlier_threshold: 0.30      # Flag tickets with similarity below this
+  
+  # Text processing
+  max_words_per_ticket: 50
+  max_cluster_name_length: 30
+  high_freq_word_threshold: 0.40  # Stop words appearing in >40% of docs
+  
+  # Domain-specific configuration
+  # Customize these for YOUR ticket domain!
+  domain:
+    # Words that appear everywhere in your tickets (not useful for clustering)
+    # Add your product name, company name, and common terms here
+    # Example: If classifying "Acme Cloud" tickets, add: acme, cloud
+    stop_words: []
+    #  - your_product_name
+    #  - your_company_name
+    #  - common_term_1
+    
+    # Generic name patterns to reject (too vague for category names)
+    # The classifier will retry if a name matches these
+    generic_patterns:
+      - management
+      - issues
+      - features
+      - updates
+      - requests
+      - support
+    #  - your product management  # Add product-specific generic patterns
+    
+    # Good examples to guide the LLM naming
+    # Use specific, actionable names from your domain
+    good_name_examples:
+      - Password Reset Failures
+      - API Rate Limit Errors
+      - Dashboard Loading Issues
+      - Data Export Problems
+    
+    # Bad examples to avoid (too generic)
+    bad_name_examples:
+      - General Issues
+      - Feature Requests
+      - Bug Reports
+      - User Problems
+
